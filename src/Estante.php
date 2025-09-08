@@ -20,6 +20,11 @@ class Estante
             });
     }
 
+    public function verificarLivro(Livro $livro): bool
+    {
+        return in_array($livro, $this->livros);
+    }
+
     public function buscarLivros(string $titulo): ?Livro
     {
         foreach($this->livros as $livro){
@@ -33,7 +38,7 @@ class Estante
     public function listarDisponiveis(): array
     {
         return array_filter($this->livros, function($livroAtual){
-            return $livroAtual->verificar(); 
+            return $livroAtual->verificarDisponibilidade(); 
         });
     }
 }

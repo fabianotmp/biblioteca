@@ -18,17 +18,17 @@ class Livro
         return $this->autor;
     }
     
-    public function emprestar()
+    public function marcarComoEmprestado()
     {
         $this->estaDisponivel = false;
     }
     
-    public function receber()
+    public function marcarComoDevolvido()
     {
         $this->estaDisponivel= true;
     }
 
-    public function verificar()
+    public function verificarDisponibilidade()
     {
         return $this->estaDisponivel; 
     }

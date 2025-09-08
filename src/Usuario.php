@@ -9,7 +9,7 @@ abstract class Usuario{
 
     abstract function podePegarLivro(): bool;
 
-    public function pegarLivro(Livro $livro): void
+    public function adicionarLivroEmprestado(Livro $livro): void
     {
         if($this->podePegarLivro()){
             $this->livrosEmprestados[] = $livro;
