@@ -1,0 +1,13 @@
+/vendor/
+
+.env
+
+*.log
+
+/cache/
+/storage/logs/
+/bootstrap/cache/
+
+/.idea/
+/.vscode/
+.DS_Store

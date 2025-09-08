@@ -1,0 +1,15 @@
+{
+    "name": "fabziano/biblioteca",
+    "description": "biblioteca php",
+    "autoload": {
+        "psr-4": {
+            "Fabziano\\Biblioteca\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Fabiano"
+        }
+    ],
+    "require": {}
+}
