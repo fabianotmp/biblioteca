@@ -4,7 +4,7 @@ namespace Fabziano\Biblioteca;
 
 class Livro
 {
-    private bool $estaDisponivel = false;
+    private bool $estaDisponivel = true;
 
     public function __construct(private string $titulo,private string $autor){}
 

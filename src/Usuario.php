@@ -16,7 +16,7 @@ abstract class Usuario{
         }
     }
 
-    public function devolverLivro(Livro $livro): void
+    public function removerLivroEmprestado(Livro $livro): void
     {
         $this->livrosEmprestados = array_filter(
             $this->livrosEmprestados, 
