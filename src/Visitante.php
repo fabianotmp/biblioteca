@@ -4,7 +4,7 @@ namespace Fabziano\Biblioteca;
 
 class Visitante extends Usuario{
 
-    public function podePegarLivro(): bool{
+    public function podePegarItem(): bool{
         return false;
     }
 

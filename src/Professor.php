@@ -7,8 +7,8 @@ class Professor extends Usuario{
     private const LIMITE_LIVROS = 3;
 
 
-    public function podePegarLivro(): bool{
-        return count($this->livrosEmprestados) < self::LIMITE_LIVROS;
+    public function podePegarItem(): bool{
+        return count($this->itensEmprestados) < self::LIMITE_LIVROS;
     }
 
 }

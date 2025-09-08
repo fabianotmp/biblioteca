@@ -4,32 +4,32 @@ namespace Fabziano\Biblioteca;
 
 class Estante
 {
-    private array $livros = [];
+    private array $itens = [];
 
-    public function adicionarLivro(Livro $livro): void
+    public function adicionarItem(Item $item): void
     {
-        $this->livros[] = $livro;
+        $this->itens[] = $item;
     }
 
-    public function removerLivro(Livro $livro): void
+    public function removerItem(Item $item): void
     {
-        $this->livros = array_filter(
-            $this->livros, 
-            function($livroAtual) use ($livro) {
-                return $livroAtual !== $livro;
+        $this->itens = array_filter(
+            $this->itens, 
+            function($itemAtual) use ($item) {
+                return $itemAtual !== $item;
             });
     }
 
-    public function verificarLivro(Livro $livro): bool
+    public function verificarItem(Item $item): bool
     {
-        return in_array($livro, $this->livros);
+        return in_array($item, $this->itens);
     }
 
-    public function buscarLivros(string $titulo): ?Livro
+    public function buscaritens(string $titulo): ?Item
     {
-        foreach($this->livros as $livro){
-            if(str_contains(strtolower($livro->getTitulo()), strtolower($titulo))){
-                    return $livro;
+        foreach($this->itens as $item){
+            if(str_contains(strtolower($item->getTitulo()), strtolower($titulo))){
+                    return $item;
             }
         }
         return null;
@@ -37,8 +37,8 @@ class Estante
 
     public function listarDisponiveis(): array
     {
-        return array_filter($this->livros, function($livroAtual){
-            return $livroAtual->verificarDisponibilidade(); 
+        return array_filter($this->itens, function($itemAtual){
+            return $itemAtual->verificarDisponibilidade(); 
         });
     }
 }

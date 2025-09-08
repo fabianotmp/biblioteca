@@ -3,30 +3,30 @@
 namespace Fabziano\Biblioteca;
 
 abstract class Usuario{
-    protected array $livrosEmprestados = [];
+    protected array $itensEmprestados = [];
 
     public function __construct(protected string $nome){}
 
-    abstract function podePegarLivro(): bool;
+    abstract function podePegarItem(): bool;
 
-    public function adicionarLivroEmprestado(Livro $livro): void
+    public function adicionarItemEmprestado(Item $item): void
     {
-        if($this->podePegarLivro()){
-            $this->livrosEmprestados[] = $livro;
+        if($this->podePegarItem()){
+            $this->itensEmprestados[] = $item;
         }
     }
 
-    public function removerLivroEmprestado(Livro $livro): void
+    public function removerItemEmprestado(Item $item): void
     {
-        $this->livrosEmprestados = array_filter(
-            $this->livrosEmprestados, 
-            function($livroAtual) use ($livro){
-                return $livroAtual !== $livro;
+        $this->itensEmprestados = array_filter(
+            $this->itensEmprestados, 
+            function($itemAtual) use ($item){
+                return $itemAtual !== $item;
         });
     }
 
-    public function listarLivrosEmprestado(): array
+    public function listarItensEmprestado(): array
     {
-        return $this->livrosEmprestados;
+        return $this->itensEmprestados;
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Fabziano\Biblioteca; 
 
-class Livro
+class Livro implements Item
 {
     private bool $estaDisponivel = true;
 
